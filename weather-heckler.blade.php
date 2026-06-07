@@ -369,14 +369,7 @@
     ];
 
     $scenarioHeckles = $heckles[$scenario] ?? $heckles['pleasant'];
-    $conditionKey = implode('|', [
-        $scenario,
-        $weatherCode,
-        (int) floor($temp),
-        (int) floor($humidity / 5) * 5,
-        (int) floor($wind / 5) * 5,
-        (int) floor($rainChance / 10) * 10,
-    ]);
+    $conditionKey = $scenario;
     $lineIndex = abs(crc32($conditionKey)) % count($scenarioHeckles);
     $line = $scenarioHeckles[$lineIndex];
 
