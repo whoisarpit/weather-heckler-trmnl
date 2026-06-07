@@ -10,7 +10,7 @@ The layout was tuned for a Kindle Paperwhite 7th Gen in landscape mode, but it u
 
 The recipe ships with 300 static heckles generated once with Gemini: 20 lines each for 15 weather scenarios. It does not call Gemini at runtime.
 
-The scenario is selected from the current WMO weather code, apparent temperature, rain odds, humidity, wind, and actual temperature. The specific line is chosen deterministically from the scenario plus the current weather timestamp, so it changes over time without flickering randomly on every render.
+The scenario is selected from the current WMO weather code, apparent temperature, rain odds, humidity, wind, and actual temperature. The specific line is chosen deterministically from the current condition signature, so refreshes keep the same heckle until the weather meaningfully changes.
 
 ## Files
 

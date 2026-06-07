@@ -368,9 +368,16 @@
         ],
     ];
 
-    $timeBucket = (string) \Illuminate\Support\Arr::get($current, 'time', now($timezone)->format('Y-m-d-H'));
     $scenarioHeckles = $heckles[$scenario] ?? $heckles['pleasant'];
-    $lineIndex = abs(crc32($scenario.'|'.$timeBucket)) % count($scenarioHeckles);
+    $conditionKey = implode('|', [
+        $scenario,
+        $weatherCode,
+        (int) floor($temp),
+        (int) floor($humidity / 5) * 5,
+        (int) floor($wind / 5) * 5,
+        (int) floor($rainChance / 10) * 10,
+    ]);
+    $lineIndex = abs(crc32($conditionKey)) % count($scenarioHeckles);
     $line = $scenarioHeckles[$lineIndex];
 
     $updatedAt = now($timezone)->format('g:i A');
