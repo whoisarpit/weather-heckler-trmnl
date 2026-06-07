@@ -2,6 +2,8 @@
 
 A high-contrast LaraPaper/TRMNL weather recipe for e-ink displays. It leads with a short sarcastic forecast line, then keeps the actual weather evidence in a large bottom stat band.
 
+![Weather Heckler preview](preview.png)
+
 The layout was tuned for a Kindle Paperwhite 7th Gen in landscape mode, but it uses LaraPaper device CSS variables so it can adapt to other display sizes.
 
 ## Files
